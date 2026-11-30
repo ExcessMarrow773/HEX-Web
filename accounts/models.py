@@ -30,6 +30,7 @@ class Profile(models.Model):
 	description = models.TextField(_("Description"), blank=True, max_length=255)
 	job_title = models.CharField(_("Job Title"), max_length=50, blank=True)
 
+	prefers_dark_mode = models.BooleanField(_("Prefers Dark Theme"), default=True)
 
 	security_access = models.TextField(
 			_("Security Access"),

@@ -36,10 +36,11 @@ class ProfileAdmin(admin.ModelAdmin):
 		("", {
 			'fields': (
 				'job_title',
+				'description',
+				'prefers_dark_mode',
+				'security_access',
 				'small_profile_pic',
 				'headshot',
-				'description',
-				'security_access'
 			)
 		})
 	]
