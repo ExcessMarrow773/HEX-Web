@@ -8,13 +8,26 @@
 {% block body %}
 
 <div class="carousel">
-  <h1>CSS carousel single item per page</h1>
+  <h2>This page will show projects the "<i>company</i>" is working on</h2>
+  <h3>Currently, it is showing some of the builds I have done for this project</h3>
 
+  <small>Swipe left or right to swich</small>
   <ul aria-label="Carousel" tabindex="0">
-    <li data-accName="Item 1"><h2>Page 1</h2></li>
-    <li data-accName="Item 2"><h2>Page 2</h2></li>
-    <li data-accName="Item 3"><h2>Page 3</h2></li>
-    <li data-accName="Item 4"><h2>Page 4</h2></li>
+    <li data-accName="Item 1"><h2>
+      <img class="logo" src="{% static 'images/projects/05c1f3ea-4ccb-41a7-a47f-3f0f6e0f87d2.jpeg' %}" >
+      </h2>
+      
+      
+    </li>
+    <li data-accName="Item 2"><h2>
+      <img class="logo" src="{% static 'images/projects/Minecraft.Windows 2026-11-06 22-59-29_1.png' %}" >
+    </h2></li>
+    <li data-accName="Item 3"><h2>
+      <img class="logo" src="{% static 'images/projects/c4071efc-f03f-43b1-aff0-1d0ff8d17fb6.jpeg' %}" >
+    </h2></li>
+    <li data-accName="Item 4"><h2>
+      <img class="logo" src="{% static 'images/projects/dd67e980-8f20-4b4c-9ed3-1beedef11c8c.jpeg' %}" >
+    </h2></li>
   </ul>
 </div>
 
