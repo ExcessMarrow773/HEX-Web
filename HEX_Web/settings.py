@@ -28,9 +28,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("KEY", "#$$f3123^^da983#7hd7h(())")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG", True) == 'True'
+prod_extention = os.getenv("prod_extention")
 
-ALLOWED_HOSTS = ['187.77.203.207', 'hex.atticusfw.dev', '127.0.0.1']
+if prod_extention != None:
+	DEBUG = prod_extention
+else:
+    DEBUG = True if os.getenv("PROD", 'True') == 'True' else False
+
+print(DEBUG)
+	
+HOSTS = os.getenv("HOSTS", "127.0.0.1")
+ALLOWED_HOSTS = HOSTS.split(",") #['187.77.203.207', 'hex.atticusfw.dev', '127.0.0.1']
+
 
 CSRF_TRUSTED_ORIGINS=[]
 
@@ -59,6 +68,7 @@ ASGI_APPLICATION = 'HEX_Web.asgi.application'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -72,7 +82,7 @@ ROOT_URLCONF = 'HEX_Web.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['app/templates/app', 'posts/templates/posts', 'templates'],
+        'DIRS': [BASE_DIR / 'app/templates/app', BASE_DIR / 'posts/templates/posts', BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
