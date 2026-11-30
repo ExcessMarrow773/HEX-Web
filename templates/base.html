@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+    {% if user.profile.prefers_dark_mode == False %}
+    <link rel="stylesheet" href="{% static 'light.css' %}">
+    {% else %}
+    <link rel="stylesheet" href="{% static 'dark.css' %}">
+    {% endif %}
+    <link rel="stylesheet" href="{% static 'base.css' %}">
     <script src="{% static 'scripts/main.js' %}"></script>
     {% block extra_head %}{% endblock extra_head %}
     <title>{% block title %}HEX{% endblock title %}</title>

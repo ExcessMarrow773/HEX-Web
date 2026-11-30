@@ -1,0 +1,40 @@
+/* Global variables. */
+:root {
+  /* Set sans-serif & mono fonts */
+  --sans-font: -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir,
+    "Nimbus Sans L", Roboto, "Noto Sans", "Segoe UI", Arial, Helvetica,
+    "Helvetica Neue", sans-serif;
+  --serif-font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --mono-font: Consolas, Menlo, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --standard-border-radius: 10px;
+  --border-width: 3px;
+
+  /* Default (light) theme */
+    /* --bg: #F5E4C8; */
+    --bg: #fff;
+    --accent-bg: #7eacb5;
+    --text: #1b242a;
+    --text-light: #ababab;
+    /* --text-link: #ffb3000; */
+    --navbar-bg: var(--bg);
+    --accent: #262238;
+    --accent-hover: oklch(from var(--accent) calc(l - 0.05) c h);;
+    --accent-text: var(--bg);
+    --code: #f06292;
+    --preformatted: #ccc;
+    --disabled: #111;
+    /* --border: #ffb300; */
+    --border: #0d315f;
+    --marked: #ffdd33;
+    --border-color: #134e9c;
+  
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+
+/* Reset box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}

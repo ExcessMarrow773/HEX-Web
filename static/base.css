@@ -1,66 +1,3 @@
-/* Global variables. */
-:root {
-  /* Set sans-serif & mono fonts */
-  --sans-font: -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir,
-    "Nimbus Sans L", Roboto, "Noto Sans", "Segoe UI", Arial, Helvetica,
-    "Helvetica Neue", sans-serif;
-  --serif-font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --mono-font: Consolas, Menlo, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
-  --standard-border-radius: 10px;
-  --border-width: 3px;
-
-  /* Default (light) theme */
-    /* --bg: #F5E4C8; */
-    --bg: #fff;
-    --accent-bg: #7eacb5;
-    --text: #1b242a;
-    --text-light: #ababab;
-    /* --text-link: #ffb3000; */
-    --navbar-bg: var(--bg);
-    --accent: #262238;
-    --accent-hover: oklch(from var(--accent) calc(l - 0.05) c h);;
-    --accent-text: var(--bg);
-    --code: #f06292;
-    --preformatted: #ccc;
-    --disabled: #111;
-    /* --border: #ffb300; */
-    --border: #0d315f;
-    --marked: #ffdd33;
-    --border-color: #134e9c;
-  
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #262238;
-    --accent-bg: #191624;
-    --text: #dcdcdc;
-    --text-light: #ababab;
-    --navbar-bg: var(--bg);
-    --accent: #ffb300;
-    --accent-hover: #ffe099;
-    --accent-text: var(--bg);
-    --code: #f06292;
-    --preformatted: #ccc;
-    --disabled: #111;
-    --border: #0d315f;
-    --marked: #ffdd33;
-    --border-color: #134e9c;
-    /* Add a bit of transparency so light media isn't so glaring in dark mode */
-    img,
-    video {
-      opacity: 0.8;
-    }
-  }
-}
-
-/* Reset box-sizing */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
 /* Reset default appearance */
 textarea,
 select,
@@ -842,8 +779,8 @@ header nav .login {
 .card p {
   padding-top: 1rem;
   padding-bottom: 1rem;
+  margin: 0;
 }
-
 
 /* ── Video grid ─────────────────────────────────────────────── */
 .staff-card-grid {
@@ -862,11 +799,6 @@ header nav .login {
 
 .card img:hover {
   filter: brightness(1.1);
-}
-
-.card p {
-  margin: 0;
-  padding: 0.5rem 0;
 }
 
 .card p strong {
@@ -911,7 +843,7 @@ header nav .login {
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;            /* Firefox */
+  /* scrollbar-width: none;            Firefox */
   border: var(--border-width), solid, var(--border);
   border-radius: var(--standard-border-radius);
 }
@@ -922,6 +854,14 @@ header nav .login {
 .carousel li {
   flex: 0 0 100%;
   scroll-snap-align: center;
+
+}
+
+.carousel img {
+  max-height: 57rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Prev / next buttons (created by JS) */
@@ -968,3 +908,32 @@ header nav .login {
 .carousel-dot[aria-current="true"] {
   background: black;
 }
+
+
+/* ── Toast notifications ────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.toast {
+  background-color: var(--accent-bg);
+  color: var(--text);
+  padding: 15px 20px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+
+}
+
+.toast.show          { opacity: 1; transform: translateY(0); }
+.toast.success       { background-color: var(--accent-hover); color: var(--preformatted); }
+.toast.error         { background-color: var(--code); }
+.toast-message       { margin-right: 10px; }
+.toast-close-btn     { background: none; border: none; color: white; font-size: 1.2em; cursor: pointer; }
