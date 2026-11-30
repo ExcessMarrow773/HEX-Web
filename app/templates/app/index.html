@@ -1,9 +1,18 @@
 {% extends "base.html" %}
 
+{% block extra_head %}
+{% load static %}
+<script src="{% static 'scripts/main.js' %}"></script>
+<script>
+    showToast("success", "This is a test!");
+</script>
+{% endblock extra_head %}
+
 {% block extra_navbar %}
 {% endblock extra_navbar %}
 
 {% block body %}
-    {% if not debug%}I'm in debug mode!{% endif%}
-    <h1>Testing!</h1>
+    {% comment %} {% if debug%}I'm in debug mode!{% endif%} {% endcomment %}
+    <h1>This is an unfinished website, changes are coming soon!</h1>
+    <h3>Pages will show what <i>will</i> be there, if there is not something there already</h3>
 {% endblock body %}
