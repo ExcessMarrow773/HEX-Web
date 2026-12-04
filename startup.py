@@ -2,18 +2,23 @@
 
 from django.core.management import ManagementUtility
 from dotenv import load_dotenv, get_key, find_dotenv
+from django.utils import timezone
 
 import os
 import sys
 import subprocess
 
-def log(log):
-	with open("logs.tmp", "a") as f:
-		f.write(str(log))
-
 dotenv_path = find_dotenv()
 load_dotenv()
 
+os.environ["DJANGO_SETTINGS_MODULE"] = "HEX_Web.settings"
+
+now = timezone.now()
+def log(name, value):
+	with open("logs.tmp", "a") as f:
+		f.write(f"{name}: {value}\n")
+
+log("\nStartup", now)
 args = sys.argv[0:]
 
 IP = get_key(dotenv_path, "HOST_IP")
@@ -21,17 +26,16 @@ PORT = int(get_key(dotenv_path, "HOST_PORT"))
 PROD = get_key(dotenv_path, "PROD") == "True"
 AUTOMIGRATE = get_key(dotenv_path, "AUTOMIGRATE") == "True"
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "HEX_Web.settings"
 if len(args) > 1:
 	if args[1] == "dev":
 		PROD = False
 	elif args[1] == "prod":
 		PROD = True
 
-os.environ["prod_extention"] = str(not PROD)
+os.environ["prod_extension"] = str(not PROD)
 
-log(PROD)
-log(str(not PROD))
+log("PROD", PROD)
+log("DEBUG", str(not PROD))
 
 utility = ManagementUtility(["manage.py", "collectstatic", "--no-input"])
 utility.execute()
