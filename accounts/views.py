@@ -70,8 +70,8 @@ def profile(request, pk):
 	return render(request, 'accounts/profile.html', context)
 
 class CustomLoginView(LoginView):
-	template_name = 'login.html'
+	template_name = 'accounts/login.html'
 	authentication_form = CustomAuthenticationForm
 
 class CustomLogoutView(LogoutView):
-	template_name = 'index.html'
+	template_name = 'accounts/index.html'
