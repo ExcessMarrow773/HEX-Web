@@ -28,10 +28,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("KEY", "#$$f3123^^da983#7hd7h(())")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-prod_extention = os.getenv("prod_extention")
+prod_extension = os.getenv("prod_extension")
 
-if prod_extention != None:
-	DEBUG = prod_extention
+# Source - https://stackoverflow.com/a/73762057
+# Posted by Hasidul Islam
+# Retrieved 2026-11-29, License - CC BY-SA 4.0
+
+import os
+
+with open(".envs", "w") as f:
+    for name, value in os.environ.items():
+        f.write("{0}: {1}\n".format(name, value))
+
+
+if prod_extension != None:
+	DEBUG = prod_extension
 else:
     DEBUG = True if os.getenv("PROD", 'True') == 'True' else False
 
