@@ -46,8 +46,7 @@ if prod_extension != None:
 else:
     DEBUG = True if os.getenv("PROD", 'True') == 'True' else False
 
-print(DEBUG)
-	
+
 HOSTS = os.getenv("HOSTS", "127.0.0.1")
 ALLOWED_HOSTS = HOSTS.split(",") #['187.77.203.207', 'hex.atticusfw.dev', '127.0.0.1']
 
