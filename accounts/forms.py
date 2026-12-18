@@ -1,7 +1,4 @@
 from django import forms
-from django.contrib.admin.widgets import AdminSplitDateTime
-from django.utils import timezone
-from accounts.models import CustomUser
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm
 

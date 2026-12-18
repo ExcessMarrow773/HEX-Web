@@ -1,6 +1,5 @@
 from django import template
 from django.template import Template, Context
-from django.templatetags.static import static
 from django.utils.safestring import mark_safe
 
 import markdown

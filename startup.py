@@ -6,7 +6,6 @@ from django.utils import timezone
 
 import os
 import sys
-import subprocess
 
 dotenv_path = find_dotenv()
 load_dotenv()
