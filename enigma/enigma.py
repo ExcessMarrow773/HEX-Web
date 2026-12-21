@@ -10,9 +10,6 @@ def key_ring(key_index, letter):
 	output = outer_abcs[letter_index]
 	return output
 
-def key_ring(key_index, letter):
-	pass
-
 def encode(text_input: str, keys: list):
 	input = text_input.lower().strip()
 	input = [i for i in input]

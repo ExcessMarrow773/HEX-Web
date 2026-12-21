@@ -172,8 +172,14 @@ STATICFILES_DIRS = [
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+#MAILERS = {
+#    'default': {
+#        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+#        'OPTIONS': {
+#            "host": "mail.atticusfw.dev",
+#            "use_tls": True,
+#            "username": os.environ["EMAIL_ACCOUNT_ID"],
+#            "password": os.environ["EMAIL_API_KEY"],
+#        }
+#    },
+#}

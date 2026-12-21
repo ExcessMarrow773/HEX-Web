@@ -16,7 +16,7 @@ class Puzzle(models.Model):
     input = models.TextField()
 
     created_on = models.DateTimeField(auto_now=True)
-    # created_by = models.ForeignKey(Profile, on_delete=models.CASCADE)
+    created_by = models.ForeignKey(Profile, on_delete=models.CASCADE)
 
     def __str__(self) -> str:
         return f"{self.name}"
